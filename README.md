@@ -1,7 +1,6 @@
 # Roster
 
-A configurable duty/chore scheduler. Solves a fair rotation with [Google
-OR-Tools](https://developers.google.com/optimization) (CP-SAT); everything
+A configurable duty/chore scheduler. Finds the best possible assignment of tasks to people; everything
 about your household is set up through a browser dashboard. Once it's
 running, the **Quick start** tab in the app covers how to use it.
 
