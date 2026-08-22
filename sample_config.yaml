@@ -1,0 +1,212 @@
+household_name: Demo Household
+year: 2026
+month: 8
+seed: 1312
+unassigned_weight: 1000000
+high_priority_multiplier: 10
+time_limit_seconds: 120
+tags:
+- name: has_car
+  description: Owns or regularly has access to a car -- needed for tasks that involve
+    driving.
+- name: tech_savvy
+  description: Comfortable troubleshooting devices/wifi -- needed for tech-related
+    tasks.
+windows:
+- name: Monday
+  days:
+  - MON
+  strict_availability: false
+- name: Tuesday
+  days:
+  - TUE
+  strict_availability: false
+- name: Wednesday
+  days:
+  - WED
+  strict_availability: false
+- name: Thursday
+  days:
+  - THU
+  strict_availability: false
+- name: Friday
+  days:
+  - FRI
+  strict_availability: false
+- name: Saturday
+  days:
+  - SAT
+  strict_availability: false
+- name: Sunday
+  days:
+  - SUN
+  strict_availability: false
+- name: Weekday
+  days:
+  - MON
+  - TUE
+  - WED
+  - THU
+  - FRI
+  strict_availability: false
+- name: Weekend
+  days:
+  - SAT
+  - SUN
+  strict_availability: false
+- name: Early week
+  days:
+  - MON
+  - TUE
+  - WED
+  strict_availability: false
+- name: Late week
+  days:
+  - THU
+  - FRI
+  strict_availability: false
+tasks:
+- id: Kitchen cleanup
+  windows:
+  - Tuesday
+  - Friday
+  every_n_weeks: 1
+  phase: 0
+  requires_tags: []
+  people_needed: 1
+  effort_weight: 1
+  high_priority: false
+- id: Trash
+  windows:
+  - Monday
+  every_n_weeks: 1
+  phase: 0
+  requires_tags: []
+  people_needed: 1
+  effort_weight: 1
+  high_priority: false
+- id: Vacuuming
+  windows:
+  - Wednesday
+  every_n_weeks: 1
+  phase: 0
+  requires_tags: []
+  people_needed: 1
+  effort_weight: 1
+  high_priority: false
+- id: Living room tidy
+  windows:
+  - Weekend
+  every_n_weeks: 1
+  phase: 0
+  requires_tags: []
+  people_needed: 1
+  effort_weight: 1
+  high_priority: false
+- id: Grocery run
+  windows:
+  - Weekend
+  every_n_weeks: 1
+  phase: 0
+  requires_tags:
+  - has_car
+  people_needed: 1
+  effort_weight: 1
+  high_priority: false
+- id: Garden / yard work
+  windows:
+  - Weekend
+  every_n_weeks: 2
+  phase: 0
+  requires_tags: []
+  people_needed: 1
+  effort_weight: 2
+  high_priority: false
+- id: Deep clean
+  windows:
+  - Weekend
+  every_n_weeks: 4
+  phase: 0
+  requires_tags: []
+  people_needed: 2
+  effort_weight: 3
+  high_priority: false
+- id: Router / tech check
+  windows:
+  - Weekend
+  every_n_weeks: 4
+  phase: 2
+  requires_tags:
+  - tech_savvy
+  people_needed: 1
+  effort_weight: 1
+  high_priority: false
+people:
+- name: Alex
+  tags:
+  - has_car
+  exempt: false
+  excluded_tasks: []
+  liked_tasks:
+  - garden / yard work
+  disliked_tasks: []
+  absences: []
+- name: Bailey
+  tags:
+  - tech_savvy
+  exempt: false
+  excluded_tasks: []
+  liked_tasks: []
+  disliked_tasks:
+  - trash
+  absences: []
+- name: Casey
+  tags:
+  - has_car
+  - tech_savvy
+  exempt: false
+  excluded_tasks: []
+  liked_tasks: []
+  disliked_tasks: []
+  absences: []
+- name: Drew
+  tags:
+  - has_car
+  exempt: false
+  excluded_tasks:
+  - deep clean
+  liked_tasks: []
+  disliked_tasks: []
+  absences: []
+- name: Ellis
+  tags:
+  - tech_savvy
+  exempt: false
+  excluded_tasks: []
+  liked_tasks: []
+  disliked_tasks: []
+  absences: []
+constraints:
+  tag_matching:
+    enabled: true
+  exclusions:
+    enabled: true
+  availability:
+    enabled: true
+  max_per_period:
+    enabled: true
+    max_n: 2
+  balance_load:
+    enabled: true
+  no_consecutive_repeat:
+    enabled: true
+  no_multi_per_month:
+    enabled: true
+  respect_preferences:
+    enabled: true
+  avoid_close_assignments:
+    enabled: true
+  cross_month_memory:
+    enabled: true
+  pairing:
+    enabled: false

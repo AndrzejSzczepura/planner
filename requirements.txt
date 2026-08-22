@@ -1,0 +1,6 @@
+ortools==9.9.3963
+pandas
+PyYAML
+matplotlib
+openpyxl
+streamlit>=1.32
